@@ -1,0 +1,135 @@
+/* Nexvio – Login & Register dashboard tab. Uses the plugin's own admin tokens. */
+#nxlra{--nxlra-accent:#3d8bff}
+#nexvio-app .nxlra .nexvio-subtabs{margin:0 0 4px}
+#nexvio-app .nxlra .nexvio-subtabs a{cursor:pointer}
+#nexvio-app .nxlra-panel{display:flex;flex-direction:column;gap:22px;margin-top:22px}
+#nexvio-app .nxlra-panel[hidden]{display:none}
+#nexvio-app .nxlra .nexvio-settings{display:flex;flex-direction:column;gap:0}
+#nexvio-app .nxlra form.nexvio-settings>section.nexvio-set:first-of-type{margin-bottom:22px}
+#nexvio-app .nxlra-pad{padding:22px 26px 24px}
+
+/* template picker (Login / Register tabs) */
+#nexvio-app .nxlra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#nexvio-app .nxlra-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:10px 10px 12px;margin:0;border-radius:14px;border:2px solid rgba(120,135,170,.25);background:#fff;cursor:pointer;text-align:left;font:inherit;color:var(--nexvio-ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+#nexvio-app .nxlra-card:hover{transform:translateY(-2px);border-color:rgba(91,108,255,.5)}
+#nexvio-app .nxlra-card:focus-visible{outline:0;box-shadow:0 0 0 4px rgba(91,108,255,.35)}
+#nexvio-app .nxlra-card.is-on{border-color:var(--nexvio-accent);box-shadow:0 0 0 4px rgba(91,108,255,.15)}
+#nexvio-app .nxlra-card__name{font-weight:600;font-size:13px;color:var(--nexvio-ink);padding:0 2px}
+#nexvio-app .nxlra-card__tick{position:absolute;top:8px;right:8px;width:22px;height:22px;line-height:22px;font-size:16px;text-align:center;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--nexvio-violet),var(--nexvio-accent));opacity:0;transform:scale(.6);transition:.15s;box-shadow:0 4px 10px rgba(91,108,255,.4)}
+#nexvio-app .nxlra-card.is-on .nxlra-card__tick{opacity:1;transform:none}
+
+/* template picker (General tab) */
+#nexvio-app .nxlra-tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:22px 26px 24px}
+#nexvio-app .nxlra-gcard{display:flex;flex-direction:column;gap:10px;padding:10px 10px 12px;border-radius:14px;border:2px solid rgba(120,135,170,.25);background:#fff}
+#nexvio-app .nxlra-gcard__use{display:flex;gap:6px}
+#nexvio-app .nxlra-use{flex:1;height:30px;padding:0 8px;border-radius:999px;border:1px solid rgba(120,135,170,.35);background:#fff;color:var(--nexvio-text);font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s}
+#nexvio-app .nxlra-use:hover{border-color:var(--nexvio-accent)}
+#nexvio-app .nxlra-use[aria-pressed=true]{border-color:transparent;color:#fff;background:linear-gradient(90deg,var(--nexvio-violet),var(--nexvio-accent));box-shadow:0 4px 12px rgba(91,108,255,.3)}
+
+/* wireframe thumbnails */
+#nexvio-app .nxlra-th{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:9px;background:#f4f6fb;border:1px solid #e6e9f2;overflow:hidden}
+#nexvio-app .nxlra-th i{position:absolute;display:block;border-radius:3px;background:#d9deea}
+#nexvio-app .nxlra-th .a{background:var(--nxlra-accent);display:none}
+#nexvio-app .nxlra-th .e{background:var(--nxlra-accent)}
+#nexvio-app .nxlra-th .c,#nexvio-app .nxlra-th .d{background:#fff;border:1px solid #cfd5e4;height:12%}
+#nexvio-app .nxlra-th .b{height:7%;background:#aab2c6}
+/* 1 classic */
+#nexvio-app .nxlra-th--1 .b{left:30%;top:12%;width:40%}
+#nexvio-app .nxlra-th--1 .c{left:14%;top:30%;width:72%}
+#nexvio-app .nxlra-th--1 .d{left:14%;top:48%;width:72%}
+#nexvio-app .nxlra-th--1 .e{left:14%;top:68%;width:72%;height:13%}
+/* 2 split left */
+#nexvio-app .nxlra-th--2 .a{display:block;left:0;top:0;width:38%;height:100%;border-radius:0}
+#nexvio-app .nxlra-th--2 .b{left:46%;top:14%;width:30%}
+#nexvio-app .nxlra-th--2 .c{left:46%;top:34%;width:44%}
+#nexvio-app .nxlra-th--2 .d{left:46%;top:52%;width:44%}
+#nexvio-app .nxlra-th--2 .e{left:46%;top:72%;width:44%;height:12%}
+/* 3 split right */
+#nexvio-app .nxlra-th--3 .a{display:block;right:0;top:0;width:38%;height:100%;border-radius:0}
+#nexvio-app .nxlra-th--3 .b{left:8%;top:14%;width:30%}
+#nexvio-app .nxlra-th--3 .c{left:8%;top:34%;width:46%}
+#nexvio-app .nxlra-th--3 .d{left:8%;top:52%;width:46%}
+#nexvio-app .nxlra-th--3 .e{left:8%;top:72%;width:46%;height:12%}
+/* 4 underline */
+#nexvio-app .nxlra-th--4 .b{left:14%;top:12%;width:44%;height:9%;background:#6b7489}
+#nexvio-app .nxlra-th--4 .c,#nexvio-app .nxlra-th--4 .d{background:transparent;border:0;border-bottom:2px solid #aab2c6;border-radius:0;height:9%;left:14%;width:72%}
+#nexvio-app .nxlra-th--4 .c{top:34%}
+#nexvio-app .nxlra-th--4 .d{top:54%}
+#nexvio-app .nxlra-th--4 .e{left:14%;top:74%;width:36%;height:12%;border-radius:0}
+/* 5 pill */
+#nexvio-app .nxlra-th--5 .a{display:block;left:42%;top:8%;width:16%;height:16%;border-radius:50%}
+#nexvio-app .nxlra-th--5 .b{left:34%;top:29%;width:32%}
+#nexvio-app .nxlra-th--5 .c,#nexvio-app .nxlra-th--5 .d{left:12%;width:76%;border-radius:99px;height:12%}
+#nexvio-app .nxlra-th--5 .c{top:42%}
+#nexvio-app .nxlra-th--5 .d{top:58%}
+#nexvio-app .nxlra-th--5 .e{left:12%;top:76%;width:76%;height:13%;border-radius:99px}
+/* 6 glass */
+#nexvio-app .nxlra-th--6{background:linear-gradient(135deg,var(--nxlra-accent),#1b2440)}
+#nexvio-app .nxlra-th--6 .a{display:block;left:14%;top:10%;width:72%;height:80%;border-radius:8px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.5)}
+#nexvio-app .nxlra-th--6 .b{left:24%;top:20%;width:32%;background:rgba(255,255,255,.85)}
+#nexvio-app .nxlra-th--6 .c,#nexvio-app .nxlra-th--6 .d{left:24%;width:52%;background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.7);height:10%}
+#nexvio-app .nxlra-th--6 .c{top:36%}
+#nexvio-app .nxlra-th--6 .d{top:52%}
+#nexvio-app .nxlra-th--6 .e{left:24%;top:70%;width:52%;height:11%;background:#fff}
+/* 7 banner */
+#nexvio-app .nxlra-th--7 .a{display:block;left:0;top:0;width:100%;height:30%;border-radius:0}
+#nexvio-app .nxlra-th--7 .b{left:14%;top:40%;width:32%}
+#nexvio-app .nxlra-th--7 .c{left:14%;top:52%;width:72%;height:10%}
+#nexvio-app .nxlra-th--7 .d{left:14%;top:66%;width:72%;height:10%}
+#nexvio-app .nxlra-th--7 .e{left:14%;top:82%;width:72%;height:10%}
+/* 8 side stripe */
+#nexvio-app .nxlra-th--8 .a{display:block;left:0;top:0;width:6%;height:100%;border-radius:0}
+#nexvio-app .nxlra-th--8 .b{left:16%;top:12%;width:36%}
+#nexvio-app .nxlra-th--8 .c{left:16%;top:30%;width:70%}
+#nexvio-app .nxlra-th--8 .d{left:16%;top:48%;width:70%}
+#nexvio-app .nxlra-th--8 .e{left:16%;top:68%;width:32%;height:13%}
+/* 9 outlined */
+#nexvio-app .nxlra-th--9 .b{left:14%;top:12%;width:34%}
+#nexvio-app .nxlra-th--9 .c,#nexvio-app .nxlra-th--9 .d{left:14%;width:72%;border:2px solid var(--nxlra-accent);height:13%;border-radius:8px}
+#nexvio-app .nxlra-th--9 .c{top:32%}
+#nexvio-app .nxlra-th--9 .d{top:52%}
+#nexvio-app .nxlra-th--9 .e{left:14%;top:73%;width:72%;height:13%;border-radius:8px}
+
+/* field builder additions (the list itself uses the Filters list styles) */
+#nexvio-app .nxlra-fb.is-off{opacity:.6}
+#nexvio-app .nxlra-fb.is-drag{opacity:.4}
+#nexvio-app .nxlra-fb.is-over{box-shadow:0 0 0 3px rgba(91,108,255,.35)}
+#nexvio-app .nxlra-fb .nexvio-fb__tool[disabled]{opacity:.35;cursor:default}
+#nexvio-app .nxlra-fb .nexvio-fb__label{max-width:none}
+#nexvio-app .nxlra-mini{transform:scale(.78);transform-origin:center;margin:0 2px}
+#nexvio-app .nxlra-fb__body{padding:4px 18px 18px 82px;border-top:1px dashed rgba(120,135,170,.28);margin-top:2px}
+#nexvio-app .nxlra-fb__body[hidden]{display:none}
+#nexvio-app .nxlra-fb__note{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:rgba(91,108,255,.08);color:var(--nexvio-text);font-size:13px}
+#nexvio-app .nxlra-fb__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding-top:14px}
+#nexvio-app .nxlra-fb__cell{display:flex;flex-direction:column;gap:6px;min-width:0}
+#nexvio-app .nxlra-fb__cell.is-wide{grid-column:1/-1}
+#nexvio-app .nxlra-fb__cell label{font-weight:600;font-size:13px;color:var(--nexvio-ink)}
+#nexvio-app .nxlra-fb__cell small{color:var(--nexvio-muted);font-size:12px}
+#nexvio-app .nxlra-fb__cell input[type=text],#nexvio-app .nxlra-fb__cell select,#nexvio-app .nxlra-fb__cell textarea{width:100%;max-width:none;min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid rgba(120,135,170,.32);background:#fff;color:var(--nexvio-ink);font-size:14px;box-shadow:none}
+#nexvio-app .nxlra-fb__cell textarea{height:auto;resize:vertical}
+#nexvio-app .nxlra-fb__cell input:focus,#nexvio-app .nxlra-fb__cell select:focus,#nexvio-app .nxlra-fb__cell textarea:focus{border-color:var(--nexvio-accent);box-shadow:0 0 0 4px rgba(91,108,255,.16);outline:0}
+#nexvio-app .nxlra-fb__cell input[readonly],#nexvio-app .nxlra-fb__cell select[disabled]{background:#f1f3f9;color:var(--nexvio-muted)}
+#nexvio-app .nxlra-fb__checks{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:14px}
+#nexvio-app .nxlra-fb__checks label{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--nexvio-text)}
+#nexvio-app .nxlra-palette{display:flex;flex-wrap:wrap;gap:8px;padding:2px 22px 22px}
+#nexvio-app .nxlra-palette[hidden]{display:none}
+#nexvio-app #nxlra-builder .nexvio-fb__add{padding:6px 22px 18px}
+
+/* preview */
+#nexvio-app .nxlra-pvbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+#nexvio-app .nxlra-seg{display:inline-flex;padding:3px;gap:2px;border-radius:11px;background:rgba(255,255,255,.7);border:1px solid var(--nexvio-glass-b)}
+#nexvio-app .nxlra-seg button{height:28px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--nexvio-text);font-size:12.5px;font-weight:600;cursor:pointer}
+#nexvio-app .nxlra-seg button[aria-pressed=true]{color:#fff;background:linear-gradient(90deg,var(--nexvio-violet),var(--nexvio-accent));box-shadow:0 4px 10px rgba(91,108,255,.3)}
+#nexvio-app .nxlra-frame{position:relative;width:100%;border-radius:16px;overflow:hidden;border:1px solid var(--nexvio-glass-b);box-shadow:0 10px 30px rgba(31,45,90,.1);background:#e9edf6}
+#nexvio-app .nxlra-frame iframe{display:block;border:0;transform-origin:0 0;background:#e9edf6}
+
+@media (max-width:1100px){
+	#nexvio-app .nxlra-grid,#nexvio-app .nxlra-tpls{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+	#nexvio-app .nxlra-grid,#nexvio-app .nxlra-tpls{grid-template-columns:1fr 1fr;gap:10px;padding-left:14px;padding-right:14px}
+	#nexvio-app .nxlra-pad{padding-left:14px;padding-right:14px}
+	#nexvio-app .nxlra-fb__body{padding-left:18px}
+	#nexvio-app .nxlra-fb__grid{grid-template-columns:1fr}
+}
+#nexvio-app .nxlra-seg[hidden]{display:none}
